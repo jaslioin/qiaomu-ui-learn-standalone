@@ -1,9 +1,9 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const port = Number(process.env.SERVER_PORT || process.env.PORT || 8080);
 const host = process.env.HOST || "0.0.0.0";
 
@@ -35,7 +35,7 @@ const server = createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
     const relative = normalize(pathname.replace(/^[/\\]+/, ""));
     let file = resolve(root, relative || "index.html");
-    if (!file.startsWith(root)) throw new Error("Invalid path");
+    if (file !== root && !file.startsWith(root + sep)) throw new Error("Invalid path");
     try {
       if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     } catch {
