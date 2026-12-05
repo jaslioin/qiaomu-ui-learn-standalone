@@ -1,0 +1,14 @@
+{
+  "name": "qiaomu-ui-web",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "description": "Qiaomu UI Learn standalone web build",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
