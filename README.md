@@ -1,16 +1,40 @@
-# 乔木 UI 学习 · Qiaomu UI Learn
+# 乔木 UI 学习 · 独立网页版
 
 **中文** | [English](#english)
 
 ![灵感图库](docs/assets/gallery.png)
 
-> **在 Obsidian 里学 UI 设计：** 13,500+ 真实设计图库、中英双语 UI 词典、44 种风格图鉴、审美测验，学完直接做笔记，还能一键生成「复刻 Prompt」交给 AI 编程助手。
+> **独立网页版：** 直接在浏览器里学 UI 设计，不需要 Obsidian。包含 13,500+ 真实设计图库、中英双语 UI 词典、44 种风格图鉴和审美测验，还能一键生成「复刻 Prompt」。
 >
-> **Learn UI design inside Obsidian:** 13,500+ real designs, a bilingual UI dictionary, a 44-style atlas and an aesthetic quiz — take notes as you go, and copy a replication prompt for your coding agent.
+> **Standalone web edition:** Learn UI design in your browser without Obsidian. Browse 13,500+ real designs, a bilingual UI dictionary, a 44-style atlas and an aesthetic quiz, then copy a replication prompt for your coding agent.
 
-![version](https://img.shields.io/github/v/release/joeseesun/qiaomu-ui-learn?label=version) ![license](https://img.shields.io/github/license/joeseesun/qiaomu-ui-learn) ![min](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.7.2-7c3aed)
+![edition](https://img.shields.io/badge/edition-standalone%20web-2f6f5e) ![license](https://img.shields.io/github/license/jaslioin/qiaomu-ui-learn-standalone)
 
-**已验证：** 在 Obsidian 桌面端实机运行；`npm run build` 与 `npm run check-i18n` 通过；`main.js` 内置全部数据，只拷贝 `main.js` / `manifest.json` / `styles.css` 三个文件即可使用（社区安装同样如此）。
+**本机启动：** 要以 HTTP 服务打开网页，不能直接双击 `index.html`。
+
+### 建置与本机 hosting
+
+需要 Node.js 和 npm。在 repository 根目录执行：
+
+```bash
+npm install
+npm run web
+```
+
+这会建置网页、监听文件变化，并在 `http://localhost:8787` 提供本机预览。
+
+若要建置静态档案并自行 hosting：
+
+```bash
+npm run web:build
+python -m http.server 8787 --directory web/dist
+```
+
+然后打开 `http://localhost:8787`。`web/dist/` 可部署到任何静态 hosting 服务。
+
+网页收藏、点评和测验进度储存在当前 browser 的 `localStorage`；图库缩图需要网络。网页没有 Obsidian 设置页；「插入到笔记」不可用，导出笔记会下载 Markdown 档案。
+
+**本机验收：** `npm run web:build` 与 `npx tsc --noEmit -skipLibCheck -p .` 通过；外掛原始码仍在 `src/`，网页入口以 shim 提供浏览器所需 API。
 
 ## 这是什么
 
@@ -29,8 +53,8 @@
 
 - **看得懂也记得住**：不是收藏夹，而是“看图 → 学名词 → 做笔记 → 测验巩固”的闭环。
 - **学了就能用（Vibe Coding）**：在任意设计上点「复刻」，生成包含截图、在线预览和做法步骤的 Prompt；页面和区块还能连同 HTML 源码一起复制。技术栈可在设置里改。
-- **笔记在你自己的库里**：评分、标签、点评都能导出为 Markdown；收藏夹、最近浏览一键回看。
-- **跟随 Obsidian 主题**：深浅色自动适配，窄屏有响应式布局，不加额外强调色。
+- **本机保存学习进度**：收藏、点评和测验进度会保留在当前 browser；导出点评会下载 Markdown。
+- **为网页使用调整**：窄屏有响应式布局，卡片与弹窗可直接在 browser 操作。
 
 ![灯箱与复刻](docs/assets/lightbox.png)
 
@@ -45,7 +69,7 @@
 | 最近浏览 / 我的点评 | 一键筛选 |
 | 键盘友好 | `/` 搜索，灯箱 ← → 切换、Enter 打开原页，测验 1–4 作答 |
 
-## 安装
+## Obsidian 外掛版（上游）
 
 **社区插件（审核通过后）：** 设置 → 第三方插件 → 浏览 → 搜索「乔木 UI 学习 / Qiaomu UI Learn」。
 
@@ -57,9 +81,9 @@
 # 3. 设置 → 第三方插件 → 启用「乔木 UI 学习」
 ```
 
-BRAT 用户直接添加仓库 `joeseesun/qiaomu-ui-learn` 即可。
+原始 Obsidian 外掛与其 BRAT 安装说明见上游仓库 `joeseesun/qiaomu-ui-learn`。
 
-## 使用
+## Obsidian 外掛版使用方式
 
 - 左侧栏图标或命令面板：**打开乔木 UI 学习**、**打开 UI 词典**、**打开风格图鉴**、**开始审美测验**。
 - 设计卡片 → 灯箱：打开原页 / 收藏 / 复刻 / 复制图片链接或 Markdown / 插入到当前笔记 / 写点评。
@@ -78,7 +102,7 @@ BRAT 用户直接添加仓库 `joeseesun/qiaomu-ui-learn` 即可。
 | 打开原页 / 设计详情页 / 复制 HTML 源码 | `kombai.com`、`agent.kombai.com` |
 | 设置页里的打赏与公众号二维码 | `radio.qiaomu.ai` |
 
-评分、点评、收藏夹、测验进度都保存在你库里的 `.obsidian/plugins/qiaomu-ui-learn/data.json`。
+Obsidian 外掛版的评分、点评、收藏夹与测验进度保存在 vault 的 `.obsidian/plugins/qiaomu-ui-learn/data.json`。独立网页版的数据则保存在当前 browser 的 `localStorage`。
 
 ## 数据来源与版权
 
@@ -96,6 +120,8 @@ npm run dev          # 监听构建
 npm run build        # 类型检查 + 生产构建（输出 main.js）
 npm run check-i18n   # 中英文词条必须同步
 npm run build:learnui  # 由 vendor/learnui 重新生成词典数据
+npm run web          # 网页版：watch + 本机 hosting (localhost:8787)
+npm run web:build    # 建置静态网页到 web/dist/
 ```
 
 结构：`src/`（插件源码）· `data/`（目录与词典数据，构建时打进 `main.js`）· `vendor/learnui/`（词典源数据与标本）· `docs/assets/`（截图）。欢迎提 Issue / PR，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
@@ -112,9 +138,39 @@ License: [MIT](LICENSE)
 
 <a name="english"></a>
 
-# English
+# Qiaomu UI Learn — Standalone Web
 
-**Qiaomu UI Learn** turns Obsidian into a place to learn UI design. One tab gives you four things:
+**Standalone web edition:** Qiaomu UI Learn runs in a browser without Obsidian. Explore the Gallery, UI Dictionary, Style Atlas and Aesthetic Quiz in one place.
+
+## Build and host locally
+
+Requirements: Node.js and npm. From the repository root:
+
+```bash
+npm install
+npm run web
+```
+
+This builds the app, watches source files and serves the local preview at `http://localhost:8787`.
+
+To create a static build and serve it locally with Python:
+
+```bash
+npm run web:build
+python -m http.server 8787 --directory web/dist
+```
+
+Open `http://localhost:8787`. The generated `web/dist/` folder can also be deployed to any static hosting provider. Serve it over HTTP; opening `index.html` as a `file://` URL will not work.
+
+Web edition data (collections, ratings and quiz progress) stays in this browser's `localStorage`. Gallery thumbnails require an internet connection. The web edition has no Obsidian settings page; inserting into a note is unavailable, and note exports download Markdown files.
+
+## Obsidian plugin edition (upstream)
+
+The original Obsidian plugin remains in `src/`. For its release and installation instructions, use the [upstream repository](https://github.com/joeseesun/qiaomu-ui-learn).
+
+## Features
+
+**Qiaomu UI Learn** is a standalone browser app for learning UI design. It brings four areas into one place:
 
 | Tab | What you get |
 |---|---|
@@ -125,16 +181,16 @@ License: [MIT](LICENSE)
 
 **Vibe coding:** open any design and press **Replicate** to copy a ready-made prompt (screenshot, live preview, step-by-step approach). For pages and sections you can also copy the prompt together with the page's HTML source, or save it as a note. The tech stack is configurable.
 
-Also included: collections (bookmarks), recent items, ratings + tags + notes with Markdown export, keyboard shortcuts (`/` to search, ← → in the lightbox, 1–4 in the quiz), and light / dark theme support with a responsive layout.
+Also included: collections (bookmarks), recent items, ratings + tags + notes with Markdown export, keyboard shortcuts (`/` to search, ← → in the lightbox, 1–4 in the quiz), and a responsive layout.
 
-### Install
+### Install the upstream Obsidian plugin
 
 - **Community plugins** (once approved): Settings → Community plugins → Browse → "Qiaomu UI Learn".
-- **Manual / BRAT:** download `main.js`, `manifest.json`, `styles.css` from the latest release into `<vault>/.obsidian/plugins/qiaomu-ui-learn/`, or add `joeseesun/qiaomu-ui-learn` in BRAT. All data is bundled inside `main.js`; no extra files are needed.
+- **Manual / BRAT:** use the [upstream release](https://github.com/joeseesun/qiaomu-ui-learn/releases/latest) to download `main.js`, `manifest.json`, `styles.css` into `<vault>/.obsidian/plugins/qiaomu-ui-learn/`, or add `joeseesun/qiaomu-ui-learn` in BRAT. All data is bundled inside `main.js`; no extra files are needed.
 
 ### Network use & privacy
 
-No analytics or telemetry. The network is touched only when you use these features: gallery thumbnails from `kombai-assets.b-cdn.net`; opening a design / copying HTML source via `kombai.com` and `agent.kombai.com`; the support QR codes on the settings page from `radio.qiaomu.ai`. Ratings, notes, collections and quiz progress stay in the plugin's local `data.json`.
+No analytics or telemetry. The network is touched only when you use these features: gallery thumbnails from `kombai-assets.b-cdn.net`; opening a design / copying HTML source via `kombai.com` and `agent.kombai.com`; the support QR codes on the upstream plugin's settings page from `radio.qiaomu.ai`. In the upstream Obsidian plugin, user data stays in the vault's `data.json`; in this web edition, it stays in the browser's `localStorage`.
 
 ### Data sources & credits
 
@@ -142,6 +198,6 @@ The gallery catalogue and thumbnails come from [Kombai Gallery](https://kombai.c
 
 ### Development
 
-`npm install` · `npm run dev` · `npm run build` · `npm run check-i18n`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+`npm install` · `npm run web` · `npm run web:build` · `npm run dev` · `npm run build` · `npm run check-i18n`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 By [向阳乔木 (Qiaomu)](https://qiaomu.ai/) · [X @vista8](https://x.com/vista8) · [GitHub @joeseesun](https://github.com/joeseesun) · License: [MIT](LICENSE)
